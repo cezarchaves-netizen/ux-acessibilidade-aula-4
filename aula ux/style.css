@@ -1,0 +1,284 @@
+/* ==========================================================================
+   1. CONFIGURAÇÕES GERAIS E ACESSIBILIDADE
+   ========================================================================== */
+
+/* Garante tamanho de fonte base adequado e facilidade de leitura */
+html {
+    font-size: 112.5%; /* Aumenta a base do texto (aprox. 18px) para facilitar a leitura */
+    box-sizing: border-box;
+    scroll-behavior: smooth; /* Rolagem suave ao clicar nos links do menu */
+}
+
+*, *:before, *:after {
+    box-sizing: inherit;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif; /* Fonte legível e sem serifas */
+    line-height: 1.6; /* Espaçamento entre linhas confortável */
+    color: #1a1a1a; /* Alto contraste para o texto (quase preto) */
+    background-color: #f4f6f8; /* Fundo suave para não cansar os olhos */
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Modo de Alto Contraste via Classe */
+body.alto-contraste {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+}
+
+body.alto-contraste header,
+body.alto-contraste section,
+body.alto-contraste fieldset,
+body.alto-contraste footer {
+    background-color: #121212 !important;
+    color: #ffffff !important;
+    border-color: #ffffff !important;
+}
+
+body.alto-contraste a,
+body.alto-contraste h1,
+body.alto-contraste h2,
+body.alto-contraste h3,
+body.alto-contraste legend,
+body.alto-contraste label {
+    color: #ffcc00 !important;
+}
+
+body.alto-contraste input,
+body.alto-contraste textarea {
+    background-color: #222222;
+    color: #ffffff;
+    border-color: #ffffff;
+}
+
+/* Esconde o atalho de acessibilidade, mostrando apenas ao focar com a tecla Tab */
+a[href="#conteudo-principal"] {
+    position: absolute;
+    top: -100px;
+    left: 10px;
+    background: #000000;
+    color: #ffffff;
+    padding: 10px 15px;
+    z-index: 100;
+    text-decoration: underline;
+    border: 2px solid #ffcc00;
+    border-radius: 4px;
+}
+
+a[href="#conteudo-principal"]:focus {
+    top: 10px;
+}
+
+/* ==========================================================================
+   2. CABEÇALHO E NAVEGAÇÃO
+   ========================================================================== */
+
+header {
+    background-color: #003366; /* Azul escuro de alto contraste com texto branco */
+    color: #ffffff;
+    padding: 20px 15px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 1.2rem;
+    margin-top: 0;
+}
+
+/* Painel de Acessibilidade */
+section[aria-label="Controles de Acessibilidade"] {
+    background-color: #002244;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 8px;
+    border-left: none; /* Remove borda padronizada de seções */
+}
+
+section[aria-label="Controles de Acessibilidade"] h2 {
+    color: #ffffff;
+    font-size: 1.4rem;
+}
+
+section[aria-label="Controles de Acessibilidade"] button {
+    font-size: 1rem;
+    font-weight: bold;
+    padding: 10px 15px;
+    margin: 5px;
+    cursor: pointer;
+    border: 2px solid #ffffff;
+    background-color: #ffffff;
+    color: #003366;
+    border-radius: 5px;
+}
+
+/* Menu de Navegação */
+nav ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+nav a {
+    display: inline-block;
+    background-color: #ffffff;
+    color: #003366;
+    text-decoration: none;
+    padding: 12px 18px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    border-radius: 6px;
+    border: 2px solid #003366;
+}
+
+/* Destaque visual forte ao passar o mouse ou focar via teclado */
+nav a:hover, 
+nav a:focus, 
+section[aria-label="Controles de Acessibilidade"] button:hover, 
+section[aria-label="Controles de Acessibilidade"] button:focus {
+    background-color: #ffcc00; /* Amarelo de alto destaque */
+    color: #000000;
+    outline: 3px solid #000000;
+}
+
+/* ==========================================================================
+   3. CONTEÚDO PRINCIPAL (MAIN E SEÇÕES)
+   ========================================================================== */
+
+main {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+section {
+    background-color: #ffffff;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border-left: 8px solid #003366; /* Barra lateral para identificação visual */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+h2 {
+    color: #003366;
+    font-size: 1.8rem;
+    margin-top: 0;
+}
+
+h3 {
+    color: #222222;
+    font-size: 1.4rem;
+}
+
+ul, ol {
+    padding-left: 25px;
+}
+
+li {
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+}
+
+code {
+    background-color: #eef2f5;
+    padding: 4px 8px;
+    font-size: 1.1rem;
+    border-radius: 4px;
+    font-weight: bold;
+    color: #a71d2a;
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background: #ccc;
+    margin: 30px 0;
+}
+
+/* ==========================================================================
+   4. FORMULÁRIO DE AJUDA
+   ========================================================================== */
+
+fieldset {
+    border: 2px solid #003366;
+    border-radius: 8px;
+    padding: 20px;
+    background-color: #fafafa;
+}
+
+legend {
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #003366;
+    padding: 0 10px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    font-weight: bold;
+    font-size: 1.1rem;
+    display: block;
+    margin-bottom: 5px;
+}
+
+input[type="text"],
+input[type="tel"],
+textarea {
+    width: 100%;
+    padding: 12px;
+    font-size: 1.1rem;
+    border: 2px solid #666666;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+/* Destaque ao clicar nos campos */
+input:focus, textarea:focus {
+    border-color: #003366;
+    outline: 3px solid #ffcc00;
+}
+
+form button[type="submit"] {
+    background-color: #28a745; /* Verde legível para ação positiva */
+    color: #ffffff;
+    font-size: 1.2rem;
+    font-weight: bold;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 10px;
+}
+
+form button[type="submit"]:hover,
+form button[type="submit"]:focus {
+    background-color: #1e7e34;
+    outline: 3px solid #000000;
+}
+
+/* ==========================================================================
+   5. RODAPÉ
+   ========================================================================== */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #e9ecef;
+    color: #333333;
+    font-size: 1rem;
+}

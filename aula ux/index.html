@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Segurança Digital Segura - Guia Prático para a Terceira Idade</title>
+    <!-- Tag de ligação com a folha de estilo na subpasta css -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <a href="#conteudo-principal">Ir para o conteúdo principal</a>
+
+    <header>
+        <h1>Guia de Segurança Digital</h1>
+        <p>Dicas simples e diretas para você navegar na internet com tranquilidade.</p>
+        
+        <section aria-label="Controles de Acessibilidade">
+            <h2>Opções de Leitura</h2>
+            <button type="button" id="btn-aumentar" aria-label="Aumentar tamanho do texto">A +</button>
+            <button type="button" id="btn-diminuir" aria-label="Diminuir tamanho do texto">A -</button>
+            <button type="button" id="btn-contraste" aria-label="Alternar para alto contraste">Alto Contraste</button>
+        </section>
+
+        <nav aria-label="Navegação Principal">
+            <ul>
+                <li><a href="#senhas">1. Criar Senhas</a></li>
+                <li><a href="#golpes">2. Evitar Golpes</a></li>
+                <li><a href="#whatsapp">3. Segurança no WhatsApp</a></li>
+                <li><a href="#ajuda">4. Pedir Ajuda</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="conteudo-principal">
+
+        <section id="senhas">
+            <h2>1. Como Criar Senhas Fortes e Fáceis de Lembrar</h2>
+            <article>
+                <h3>Dicas para sua senha:</h3>
+                <ul>
+                    <li><strong>Não use datas importantes:</strong> Evite seu aniversário ou de familiares.</li>
+                    <li><strong>Combine palavras e números:</strong> Exemplo: <code>CafeComBiscoito2024!</code></li>
+                    <li><strong>Anote em um caderno seguro:</strong> Mantenha um bloco de notas físico em casa, em local reservado.</li>
+                    <li><strong>Não compartilhe:</strong> Nunca envie suas senhas para ninguém por mensagem ou ligação.</li>
+                </ul>
+            </article>
+        </section>
+
+        <hr>
+
+        <section id="golpes">
+            <h2>2. Como Identificar e Evitar Golpes</h2>
+            
+            <article>
+                <h3>Cuidado com Links e Mensagens Estranhas</h3>
+                <p>Se você receber uma mensagem dizendo que ganhou um prêmio ou que sua conta bancária foi bloqueada:</p>
+                <ol>
+                    <li><strong>Mantenha a calma:</strong> Golpistas costumam tentar causar pressa ou medo.</li>
+                    <li><strong>Não clique em links:</strong> Nunca abra endereços de sites enviados por desconhecidos.</li>
+                    <li><strong>Desconfie de ligações de "bancos":</strong> O banco nunca pede sua senha por telefone. Se tiver dúvida, desligue e ligue no número atrás do seu cartão.</li>
+                </ol>
+            </article>
+        </section>
+
+        <hr>
+
+        <section id="whatsapp">
+            <h2>3. Protegendo seu WhatsApp</h2>
+            <article>
+                <h3>Ative a "Confirmação em Duas Etapas"</h3>
+                <p>Essa função cria uma senha de 6 dígitos que impede que outras pessoas roubem sua conta.</p>
+                
+                <h3>Passo a passo no seu aplicativo:</h3>
+                <ol>
+                    <li>Abra o WhatsApp e toque em <strong>Configurações</strong> (ou nos três pontinhos no topo).</li>
+                    <li>Toque em <strong>Conta</strong>.</li>
+                    <li>Escolha a opção <strong>Confirmação em duas etapas</strong>.</li>
+                    <li>Toque em <strong>Ativar</strong> e escolha uma senha de 6 números que você vá lembrar.</li>
+                </ol>
+            </article>
+        </section>
+
+        <hr>
+
+        <section id="ajuda">
+            <h2>4. Precisa de Ajuda?</h2>
+            <p>Se você acha que caiu em um golpe ou tem dúvidas sobre uma mensagem, entre em contato com alguém de sua confiança.</p>
+            
+            <form action="#" method="post">
+                <fieldset>
+                    <legend>Enviar mensagem para um familiar ou suporte</legend>
+                    
+                    <div class="form-group">
+                        <label for="nome">Seu Nome:</label>
+                        <input type="text" id="nome" name="nome" placeholder="Digite seu nome completo" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contato">Telefone do familiar de confiança:</label>
+                        <input type="tel" id="contato" name="contato" placeholder="(00) 00000-0000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mensagem">O que aconteceu?</label>
+                        <textarea id="mensagem" name="mensagem" rows="4" placeholder="Descreva o que você recebeu ou qual é a sua dúvida..."></textarea>
+                    </div>
+
+                    <button type="submit">Enviar Pedido de Ajuda</button>
+                </fieldset>
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <p><strong>Segurança Digital para Todos</strong> &copy; 2026 - Conteúdo educativo focado em acessibilidade.</p>
+        <p>Dúvidas frequentes? Ligue para a Central de Atendimento ao Idoso do seu município.</p>
+    </footer>
+
+    <!-- Script interativo para fazer os botões de acessibilidade funcionarem -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            let currentFontSize = 112.5;
+
+            const btnAumentar = document.getElementById('btn-aumentar');
+            const btnDiminuir = document.getElementById('btn-diminuir');
+            const btnContraste = document.getElementById('btn-contraste');
+
+            btnAumentar.addEventListener('click', () => {
+                if (currentFontSize < 160) {
+                    currentFontSize += 10;
+                    document.documentElement.style.fontSize = currentFontSize + '%';
+                }
+            });
+
+            btnDiminuir.addEventListener('click', () => {
+                if (currentFontSize > 90) {
+                    currentFontSize -= 10;
+                    document.documentElement.style.fontSize = currentFontSize + '%';
+                }
+            });
+
+            btnContraste.addEventListener('click', () => {
+                document.body.classList.toggle('alto-contraste');
+            });
+        });
+    </script>
+</body>
+</html>
